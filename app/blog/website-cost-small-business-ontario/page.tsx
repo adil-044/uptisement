@@ -467,7 +467,13 @@ export default function WebsiteCostOntarioPostPage() {
               <h2>Ongoing costs: domain, hosting and maintenance</h2>
               <p>
                 The build price is the number everyone compares. The recurring
-                costs are what you keep paying. Typical figures from Ontario
+                costs are what you keep paying. For a full line-by-line
+                breakdown, see{" "}
+                <Link href="/blog/website-hosting-maintenance-cost-canada/">
+                  what website hosting and maintenance should cost per month in
+                  Canada
+                </Link>
+                . Typical figures from Ontario
                 firms&apos; published pages:
               </p>
               <ul>

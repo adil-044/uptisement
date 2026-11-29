@@ -15,6 +15,23 @@ export type BlogPost = {
 
 export const POSTS: BlogPost[] = [
   {
+    slug: "website-hosting-maintenance-cost-canada",
+    title: "Website Cost Per Month in Canada: Hosting & Upkeep | Uptisement",
+    headline:
+      "What should website hosting and maintenance cost per month in Canada?",
+    description:
+      "What a website costs per month in Canada, line by line: domain, hosting, SSL, email, booking tools and maintenance, plus red flags and questions to ask.",
+    excerpt:
+      "For a simple small-business site in Canada, the costs you can't avoid (domain, hosting and SSL) can be as low as about $11 to $30 a month, going by prices Canadian hosts and site builders publish.",
+    datePublished: "2026-11-29",
+    dateModified: "2026-11-29",
+    dateDisplay: "November 29, 2026",
+    author: "Adil Khatri",
+    ogImage: "/blog/og/website-hosting-maintenance-cost-canada.png",
+    ogImageAlt:
+      "What should website hosting and maintenance cost per month in Canada? — Uptisement",
+  },
+  {
     slug: "website-cost-small-business-ontario",
     title: "Small Business Website Cost in Ontario (2026) | Uptisement",
     headline:
@@ -24,7 +41,7 @@ export const POSTS: BlogPost[] = [
     excerpt:
       "Most Ontario small businesses that hire a web design firm pay roughly $500 to $4,000 for a starter website, going by the prices Ontario firms publish themselves, plus hosting every month and a domain every year.",
     datePublished: "2026-11-28",
-    dateModified: "2026-11-28",
+    dateModified: "2026-11-29",
     dateDisplay: "November 28, 2026",
     author: "Adil Khatri",
     ogImage: "/blog/og/website-cost-small-business-ontario.png",
