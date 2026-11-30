@@ -260,7 +260,8 @@ export default function WebsiteCostOntarioPostPage() {
                       <td>No build fee</td>
                       <td>
                         Squarespace Canada: CA$21–$32/month billed yearly on its
-                        Basic and Core plans (CA$30–$45 paid monthly), before tax
+                        Basic and Core plans (CA$30–$45 paid monthly); Squarespace&apos;s
+                        price list says prices include GST where required
                       </td>
                       <td>You</td>
                     </tr>
