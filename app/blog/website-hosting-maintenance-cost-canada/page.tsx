@@ -254,7 +254,11 @@ export default function WebsiteHostingMaintenanceCanadaPostPage() {
                 Your domain renews every year. Canadian registrar CanSpace lists .ca domains from $11.99 a year, and its 2026 cost guide puts a .ca renewal at $12.99 a year and a .com at around $19.99. Rebel.ca shows .ca at $11.99 for the first year. First-year prices are often promotional, so always check the renewal price.
               </p>
               <p>
-                The bigger issue is whose name the domain is in. Register it in your own name and keep the login. Whoever holds it holds your web address and usually your email.
+                The bigger issue is whose name the domain is in. Register it in your own name and keep the login. Whoever holds it holds your web address and usually your email. Here&apos;s{" "}
+                <Link href="/blog/do-i-own-my-website-and-domain/">
+                  how to check whether you own your website and domain
+                </Link>
+                .
               </p>
 
               <h3>Hosting</h3>
