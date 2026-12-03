@@ -8,11 +8,12 @@ import { HaloButton } from "./HaloButton";
 import { ThemeToggle } from "./ThemeToggle";
 
 const NAV = [
-  { href: "/services/", label: "Services" },
+  { href: "/trades/", label: "For trades" },
+  { href: "/salons/", label: "For salons" },
+  { href: "/services/", label: "How it works" },
   { href: "/work/", label: "Work" },
   { href: "/pricing/", label: "Pricing" },
   { href: "/about/", label: "About" },
-  { href: "/compare/", label: "Compare" },
 ];
 
 /** Floating glass pill nav — original logo once, links, theme toggle, one Halo CTA. */
@@ -64,7 +65,7 @@ export function Header() {
                 href="/#claim-demo"
                 className="!min-h-9 !px-3 !text-sm"
               >
-                Free demo
+                Get a free demo
               </HaloButton>
               <button
                 type="button"

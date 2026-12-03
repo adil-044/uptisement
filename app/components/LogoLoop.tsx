@@ -6,7 +6,7 @@ type Props = {
 /** Seamless client-name trust strip. */
 export function LogoLoop({
   names,
-  prefix = "Serving Southern Ontario since 2023 · Trusted by",
+  prefix = "Businesses we've worked with",
 }: Props) {
   const row = [...names, ...names];
   return (

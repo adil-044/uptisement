@@ -2,12 +2,14 @@ import { DemoForm } from "./DemoForm";
 
 type Props = {
   headline?: string;
+  lede?: string;
   formId?: string;
 };
 
 /** Shared final CTA block used on every marketing page. */
 export function DemoFormSection({
-  headline = "Your free demo is 24 hours away.",
+  headline = "See a free preview for your business.",
+  lede = "Tell us about your trade or salon. Within 24 hours you'll get a preview built around your services, with a way for people to book or request work. We will not touch your live site.",
   formId = "demo-bottom",
 }: Props) {
   return (
@@ -25,6 +27,9 @@ export function DemoFormSection({
           >
             {headline}
           </h2>
+          {lede ? (
+            <p className="section-lede mt-4 max-w-xl text-lg">{lede}</p>
+          ) : null}
         </div>
         <DemoForm id={formId} />
       </div>

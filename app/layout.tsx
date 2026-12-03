@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ClarityEvents } from "./components/ClarityEvents";
 import { ClarityInit } from "./components/ClarityInit";
+import { ClipPathReveal } from "./components/ClipPathReveal";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { JsonLd } from "./components/JsonLd";
@@ -17,27 +18,30 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Websites and AI automations for Ontario trades & salons — see yours before you pay | Uptisement",
+    default:
+      "Fewer lost enquiries for Ontario trades and salons — see a free demo first | Uptisement",
     template: "%s | Uptisement",
   },
   description:
-    "Uptisement builds booking-first websites and AI automations for trades, salons and local businesses across Ontario. See a free preview of your site within 24 hours, before you pay. Websites from $300.",
+    "For owner-run trades and salons in Southern Ontario. We set up a system that captures enquiries, replies fast, follows up people who didn't book, and shows you what became a job or appointment. Free demo within 24 hours. From $300, then $30/month hosting.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
     url: SITE_URL,
-    title: "Websites and AI automations for Ontario trades & salons — see yours before you pay | Uptisement",
+    title:
+      "Fewer lost enquiries for Ontario trades and salons — see a free demo first | Uptisement",
     description:
-      "Uptisement builds booking-first websites and AI automations for trades, salons and local businesses across Ontario. See a free preview of your site within 24 hours, before you pay. Websites from $300.",
+      "For owner-run trades and salons in Southern Ontario. We set up a system that captures enquiries, replies fast, follows up people who didn't book, and shows you what became a job or appointment. Free demo within 24 hours. From $300, then $30/month hosting.",
     siteName: "Uptisement",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Websites and AI automations for Ontario trades & salons — see yours before you pay | Uptisement",
+    title:
+      "Fewer lost enquiries for Ontario trades and salons — see a free demo first | Uptisement",
     description:
-      "Websites and AI automations for Ontario trades and salons. Free preview within 24 hours, before you pay. From $300.",
+      "For owner-run trades and salons in Southern Ontario. Capture enquiries, reply fast, follow up, and see what got booked. Free demo within 24 hours. From $300.",
   },
   verification: {
     google: GOOGLE_SITE_VERIFICATION,
@@ -80,6 +84,7 @@ export default function RootLayout({
             <ClarityEvents />
             <SmoothScroll />
             <ScrollProgress />
+            <ClipPathReveal />
             <JsonLd />
             <a className="skip-link" href="#content">
               Skip to content

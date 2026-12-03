@@ -15,7 +15,7 @@ export const FOUNDER_FIRST = "Adil";
 export const SINCE_YEAR = 2023;
 
 /** One-line positioning. Use this wording consistently (site, GBP, socials). */
-export const TAGLINE = "Websites and AI automations";
+export const TAGLINE = "Fewer lost enquiries. More booked work.";
 
 /** Public profiles that describe the business (used in JSON-LD sameAs). */
 export const INSTAGRAM_URL = "https://www.instagram.com/uptisement/";

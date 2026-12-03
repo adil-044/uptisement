@@ -30,7 +30,7 @@ export const WORK_ITEMS: WorkItem[] = [
     title: "Chocor",
     label: "Site offline",
     remyNote:
-      "The write-up for this project is still on Adil’s desk. I asked; his next client call started first. Their review is below, or you can ask him on a 15-min call. — Remy",
+      "The write-up for this project is still on Adil’s desk. I asked; his next client call started first. Their review is below, or you can ask him on a 30-minute call. — Remy",
     review: {
       quote: "I really like how fast the development was.",
       attribution: "Chocor",

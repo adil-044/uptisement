@@ -8,10 +8,11 @@ import { HaloButton } from "./HaloButton";
 const BUSINESS_TYPES = [
   "HVAC",
   "Plumbing",
+  "Roofing",
+  "Electrical",
   "Salon",
   "Spa",
   "Barber",
-  "Dental",
   "Other",
 ] as const;
 
@@ -96,7 +97,7 @@ export function DemoForm({ id = "demo-form", compact = false }: Props) {
             data-book
             className="link-plain"
           >
-            Book a 15-min call →
+            Book a 30-minute call →
           </a>
         </p>
       </div>
@@ -111,7 +112,7 @@ export function DemoForm({ id = "demo-form", compact = false }: Props) {
       onFocusCapture={onFirstFocus}
     >
       <h2 className="font-display text-2xl tracking-tight text-[var(--color-text)]">
-        Claim your free demo
+        Get a free demo
       </h2>
 
       <input type="hidden" name="_subject" value={FORM_SUBJECT} />
@@ -203,11 +204,12 @@ export function DemoForm({ id = "demo-form", compact = false }: Props) {
         className="w-full"
         disabled={status === "submitting"}
       >
-        {status === "submitting" ? "Sending…" : "Claim my free demo"}
+        {status === "submitting" ? "Sending…" : "Get a free demo"}
       </HaloButton>
 
       <p className="text-center text-sm text-[var(--color-muted)]">
-        Free. No obligation. From $300 if you love it.
+        Free. No obligation. We will not touch your live site. From $300 if you
+        go live, then $30 a month for hosting.
       </p>
 
       <p className="text-center text-sm">
@@ -218,7 +220,7 @@ export function DemoForm({ id = "demo-form", compact = false }: Props) {
           data-book
           className="link-plain"
         >
-          Rather talk first? Book a 15-min call →
+          Rather talk first? Book a 30-minute call →
         </a>
       </p>
 
