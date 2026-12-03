@@ -3,20 +3,21 @@ import { DemoFormSection } from "@/app/components/DemoFormSection";
 import { Reveal } from "@/app/components/Reveal";
 import { MaskedHeading } from "@/app/components/MaskedHeading";
 import { EMAIL } from "@/app/lib/config";
+import { BookLink } from "@/app/components/BookLink";
 
 export const metadata: Metadata = {
   title: {
     absolute: "About Uptisement | Southern Ontario, since 2023",
   },
   description:
-    "Uptisement is run by Adil Khatri in Southern Ontario. Free demo first, then a booking-first website and automations one step at a time. Since 2023.",
+    "Uptisement helps Southern Ontario trades and salons lose fewer enquiries. Run by Adil Khatri since 2023. Free demo first, then a starter from $300.",
   alternates: { canonical: "/about/" },
 };
 
 const HOW_I_WORK = [
-  "You see a demo first. You tell us about your business, and within 24 hours you get a free, personalised preview of a booking-first website.",
-  "If you love it, you can go live from $300. If you don’t, you keep the ideas, no hard feelings.",
-  "After that, we go one step at a time. A website first. Hosting if you want it. An automation when you’re ready, not a pile of tools on day one.",
+  "You see a demo first. You tell us about your business, and within 24 hours you get a free, personalised preview built around your services, with a way for people to book or request work. We will not touch your live site.",
+  "If you want to go live, the starter is $300, one time, then $30 a month for hosting. If you don’t, you keep the ideas, no hard feelings.",
+  "After that, we go one step at a time. Capture the enquiry, reply, follow up, and see what got booked. Add missed-call text-back, quote estimates or reminders when you’re ready — not a pile of tools on day one.",
 ];
 
 export default function AboutPage() {
@@ -26,7 +27,8 @@ export default function AboutPage() {
         <div className="container-x wrap max-w-3xl">
           <p className="eyebrow">About · Southern Ontario · Since 2023</p>
           <MaskedHeading className="mt-4 font-display text-[clamp(2.2rem,5vw,3.6rem)] leading-[1.02]">
-            Built for local owners, by someone who works the same way.
+            Uptisement helps Southern Ontario trades and salons lose fewer
+            enquiries.
           </MaskedHeading>
         </div>
       </section>
@@ -42,8 +44,9 @@ export default function AboutPage() {
               since 2023.
             </p>
             <p className="mt-3 text-[var(--color-muted)]">
-              We work with owner-run local businesses: trades first, and also
-              salons, spas, barbers and dental clinics.
+              We work with owner-run trades and salons: missed calls and quote
+              requests that never become jobs, and people who enquire or DM but
+              never book.
             </p>
             <p className="remy-note mt-5">
               I asked my boss Adil for a photo and the story of why he started
@@ -74,7 +77,7 @@ export default function AboutPage() {
             </ol>
             <Reveal delay={0.2}>
               <p className="mt-5 text-[var(--color-muted)]">
-                Everything is done remotely.
+                The work is done remotely.
               </p>
             </Reveal>
           </div>
@@ -84,8 +87,9 @@ export default function AboutPage() {
               Get in touch
             </h2>
             <p className="mt-4 text-[var(--color-muted)]">
-              Claim a free demo with the form below, or book a 15-min call if
-              you’d rather talk first.
+              Get a free demo with the form below, or{" "}
+              <BookLink>book a 30-minute call</BookLink> if you&apos;d rather
+              talk first.
             </p>
             <p className="mt-3">
               Email:{" "}

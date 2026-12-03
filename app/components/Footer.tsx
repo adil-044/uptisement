@@ -43,7 +43,7 @@ export function Footer() {
             </p>
           ) : null}
           <div className="mt-6">
-            <HaloButton href="/#claim-demo">Claim free demo</HaloButton>
+            <HaloButton href="/#claim-demo">Get a free demo</HaloButton>
           </div>
           <p className="mt-4 text-sm">
             <a
@@ -53,7 +53,7 @@ export function Footer() {
               data-book
               className="link-plain"
             >
-              Rather talk first? Book a 15-min call →
+              Rather talk first? Book a 30-minute call →
             </a>
           </p>
         </div>
@@ -63,7 +63,7 @@ export function Footer() {
           </p>
           <ul className="mt-4 space-y-1 text-sm">
             {[
-              ["/services/", "Services"],
+              ["/services/", "How it works"],
               ["/work/", "Work"],
               ["/pricing/", "Pricing"],
               ["/blog/", "Blog"],
@@ -90,7 +90,7 @@ export function Footer() {
             </li>
             <li>
               <Link href="/salons/" className="inline-flex min-h-11 items-center">
-                For salons, spas and barbers
+                For salons and chairs
               </Link>
             </li>
             <li>

@@ -8,7 +8,7 @@ import { WORK_ITEMS } from "@/app/lib/work";
 export const metadata: Metadata = {
   title: "Work and client reviews",
   description:
-    "Real work and verbatim reviews from local businesses, including RHR Tax, Kuzz Kreations, Miami Hair Spa and Chocor.",
+    "Work so far, in their words. Real businesses we've worked with and verbatim reviews from RHR Tax, Kuzz Kreations, Miami Hair Spa and Chocor. These reviews are not measured booking results.",
   alternates: { canonical: "/work/" },
 };
 
@@ -21,12 +21,14 @@ export default function WorkPage() {
         <div className="container-x wrap max-w-3xl">
           <p className="eyebrow">Work · Since 2023</p>
           <MaskedHeading className="mt-4 font-display text-[clamp(2.2rem,5vw,3.6rem)] leading-[1.02]">
-            Real sites for real local businesses.
+            Work so far, in their words.
           </MaskedHeading>
           <Reveal delay={0.1}>
             <p className="section-lede">
-              A short look at businesses we’ve worked with. Reviews are their
-              words, shown as they wrote them.
+              These are real businesses we&apos;ve worked with, and the reviews
+              are their words, shown as they wrote them. They speak to how it
+              was to work with Adil, not to a measured rise in booked jobs. We
+              don&apos;t have that kind of result to show yet.
             </p>
           </Reveal>
         </div>

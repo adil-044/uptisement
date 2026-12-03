@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { BookLink } from "@/app/components/BookLink";
 import { DemoFormSection } from "@/app/components/DemoFormSection";
 import { FAQList } from "@/app/components/FAQList";
+import { HaloButton } from "@/app/components/HaloButton";
 import { MaskedHeading } from "@/app/components/MaskedHeading";
 import { Reveal } from "@/app/components/Reveal";
 import { SpotlightCard } from "@/app/components/SpotlightCard";
@@ -8,7 +10,7 @@ import { SpotlightCard } from "@/app/components/SpotlightCard";
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "Free website demo. Websites from $300, one time. Hosting $30 a month. Automations and consulting priced on a 15-minute call.",
+    "Free demo. Starter $300, one time. Hosting $30 a month. Missed-call text-back, quote estimates, reminders and review asks priced on a 30-minute call. No results-based refund on the starter.",
   alternates: { canonical: "/pricing/" },
 };
 
@@ -24,24 +26,25 @@ type PriceRow = {
 const ROWS: PriceRow[] = [
   {
     title: "Free demo — $0",
-    body: "See a personalised preview of your website before you pay anything. It arrives within 24 hours of sending the form.",
+    body: "A preview built around your services, with a way for people to book or request work. In your inbox within 24 hours. We will not touch your live site.",
     highlight: true,
     span: "bento-7",
   },
   {
-    title: "Website — from $300, one time",
-    body: "A booking-first site, built for you. After you approve the demo, a complete website is delivered within 24 hours, including 2 rounds of revisions.",
+    title: "Starter — $300, one time",
+    body: "We put it live for your business after you approve the demo, including two rounds of revisions. A complete site is delivered within 24 hours of you saying yes. There is no results-based refund on the starter, because we are not attaching a target to it.",
     span: "bento-5",
   },
   {
     title: "Hosting — $30/month",
-    body: "Hosting for your website (up to 5 pages), plus admin access so you can log in and manage your site yourself.",
+    body: "Keeps the site up (up to 5 pages) and gives you access to manage it. Month to month. Cancel with 30 days' notice.",
     remy: null,
     span: "bento-5",
   },
   {
-    title: "Automations and consulting — priced on a 15-min call",
-    body: "Based on what you actually need. Start with one automation if you want, and add more later.",
+    title:
+      "Missed-call text-back, quote estimates, reminders, and review asks — priced on a 30-minute call",
+    body: "Based on what you actually need. Start with one if you want it.",
     span: "bento-7",
   },
 ];
@@ -53,8 +56,19 @@ export default function PricingPage() {
         <div className="container-x wrap max-w-3xl">
           <p className="eyebrow">Pricing</p>
           <MaskedHeading className="mt-4 font-display text-[clamp(2.2rem,5vw,3.6rem)] leading-[1.02]">
-            Simple pricing. See your site first.
+            What it costs. See a preview first.
           </MaskedHeading>
+          <Reveal delay={0.1}>
+            <p className="section-lede mt-4">
+              Prices are the same whether you run a trade or a salon. No hidden
+              fees. No results-based refund, because we are not attaching a
+              target to the starter.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              <HaloButton href="#claim-demo">Get a free demo</HaloButton>
+              <BookLink>Book a 30-minute call →</BookLink>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -129,7 +143,7 @@ export default function PricingPage() {
                 {
                   question: "Is the demo really free?",
                   answer:
-                    "Yes. No card, no contract. If you don’t love it, you walk away.",
+                    "Yes. No card, no contract. If you don’t love it, you walk away. We will not touch your live site.",
                 },
                 {
                   question: "How fast is the demo?",
@@ -139,17 +153,17 @@ export default function PricingPage() {
                 {
                   question: "How do I pay, and when?",
                   answer:
-                    "We’ll go over payment on a 15-min call, based on your project.",
+                    "We’ll go over payment on a 30-minute call, based on your project.",
                 },
                 {
                   question: "How long after I say yes until the site is live?",
                   answer:
-                    "After you approve the demo, a complete website is delivered within 24 hours, including 2 rounds of revisions.",
+                    "After you approve the demo, we put the starter live within 24 hours, including two rounds of revisions.",
                 },
                 {
-                  question: "What’s included in the website?",
+                  question: "What’s included in the starter?",
                   answer:
-                    "It depends on your business. Book a 15-min call and Adil will walk you through the starting site.",
+                    "It depends on your business. Book a 30-minute call and Adil will walk you through the starting site.",
                 },
                 {
                   question: "What’s included in hosting?",
@@ -163,18 +177,22 @@ export default function PricingPage() {
                 },
                 {
                   question: "Do I own my website?",
-                  answer:
-                    "Yes. You own your website and your domain.",
+                  answer: "Yes. You own your website and your domain.",
                 },
                 {
                   question: "What happens after I go live?",
                   answer:
-                    "You can add an automation later if you want one. For anything else after launch, book a 15-min call and we’ll talk it through.",
+                    "You can add missed-call text-back, quote estimates, reminders, or review asks later if you want them. For anything else after launch, book a 30-minute call and we’ll talk it through.",
                 },
                 {
-                  question: "Do you only work with trades?",
+                  question: "Who is this for?",
                   answer:
-                    "Trades first, but we also build for salons, spas, barbers and dental clinics.",
+                    "Owner-run trades and salons in Southern Ontario. Trades: missed calls and quote requests that never become jobs. Salons and stylists: people who enquire or DM but never book. If you run something else, say so on the form and we’ll tell you honestly if we can help.",
+                },
+                {
+                  question: "Do you guarantee more booked jobs?",
+                  answer:
+                    "No. We show you enquiries captured, response time, follow-ups, missed calls that got a text, and what got booked. We don’t promise a number, and we don’t refund against a target. There isn’t a results policy to point to yet.",
                 },
               ]}
             />

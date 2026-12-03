@@ -9,11 +9,11 @@ export function MobileBookBar() {
     <div
       className="mobile-book-bar md:!hidden"
       role="region"
-      aria-label="Claim demo"
+      aria-label="Get a free demo"
     >
       <div className="flex items-center gap-3">
         <HaloButton href="/#claim-demo" className="flex-1 !min-h-11 !text-sm">
-          Claim free demo
+          Get a free demo
         </HaloButton>
         <a
           href={BOOK_URL}
@@ -22,7 +22,7 @@ export function MobileBookBar() {
           data-book
           className="link-plain shrink-0 text-sm"
         >
-          Book a call
+          Book a 30-minute call
         </a>
       </div>
     </div>

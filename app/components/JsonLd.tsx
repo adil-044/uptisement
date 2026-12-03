@@ -12,7 +12,7 @@ import {
 } from "@/app/lib/config";
 
 const DESCRIPTION =
-  "Websites and AI automations for trades, salons and local businesses across Ontario. Booking-first websites from $300, with a free preview before you pay.";
+  "For owner-run trades and salons in Southern Ontario. A system that captures enquiries, replies fast, follows up people who didn't book, and shows you what became a job or appointment. Free demo within 24 hours. From $300, then $30/month hosting.";
 
 type Props = {
   /** Page-specific schema. When omitted, renders the site-wide graph. */
@@ -61,12 +61,12 @@ export function JsonLd({ data }: Props) {
             name: "Ontario, Canada",
           },
           knowsAbout: [
-            "Website design",
-            "Online booking websites",
-            "AI automations",
+            "Enquiry capture",
             "Missed-call text-back",
-            "Google review requests",
+            "Quote estimates",
+            "Booking follow-up",
             "Appointment reminders",
+            "Booking-first websites",
           ],
           priceRange: "From $300",
           founder: {
