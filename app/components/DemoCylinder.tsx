@@ -6,6 +6,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type CSSProperties,
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import { useReducedMotion } from "motion/react";
@@ -17,8 +18,8 @@ type Props = {
 
 /**
  * Demo examples carousel.
- * Desktop (≥768 + motion OK): tilted 3D cylinder with snap-to-centre.
- * Mobile / reduced-motion: horizontal swipe with neighbours peeking.
+ * Desktop (≥768 + motion OK): cover-flow with mild 3D — full front card, neighbours peek.
+ * Mobile / reduced-motion: flat horizontal swipe with neighbours peeking.
  */
 export function DemoCylinder({ demos = DEMO_EXAMPLES }: Props) {
   const reduce = useReducedMotion();
@@ -27,7 +28,6 @@ export function DemoCylinder({ demos = DEMO_EXAMPLES }: Props) {
   const dragRef = useRef({
     active: false,
     startX: 0,
-    startIndex: 0,
   });
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -40,8 +40,7 @@ export function DemoCylinder({ demos = DEMO_EXAMPLES }: Props) {
   }, []);
 
   const count = demos.length;
-  const angleStep = 360 / Math.max(count, 1);
-  const useCylinder = isDesktop && !reduce;
+  const useCoverFlow = isDesktop && !reduce;
 
   const go = useCallback(
     (next: number) => {
@@ -55,15 +54,12 @@ export function DemoCylinder({ demos = DEMO_EXAMPLES }: Props) {
     dragRef.current = {
       active: true,
       startX: e.clientX,
-      startIndex: index,
     };
     e.currentTarget.setPointerCapture(e.pointerId);
   };
 
   const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (!dragRef.current.active) return;
-    const dx = e.clientX - dragRef.current.startX;
-    if (Math.abs(dx) < 8) return;
   };
 
   const onPointerUp = (e: ReactPointerEvent<HTMLDivElement>) => {
@@ -79,8 +75,43 @@ export function DemoCylinder({ demos = DEMO_EXAMPLES }: Props) {
     return `calc(50% - 9.5rem - ${index * 19.5}rem)`;
   }, [index]);
 
+  function coverStyle(i: number): CSSProperties | undefined {
+    if (!useCoverFlow) return undefined;
+    const offset = i - index;
+    /* wrap shortest distance for continuous feel */
+    let d = offset;
+    if (d > count / 2) d -= count;
+    if (d < -count / 2) d += count;
+
+    if (d === 0) {
+      return {
+        transform: "translateX(-50%) translateZ(0) rotateY(0deg) scale(1)",
+        zIndex: 5,
+        opacity: 1,
+      };
+    }
+    if (d === -1 || d === 1) {
+      const dir = d;
+      return {
+        transform: `translateX(calc(-50% + ${dir * 72}%)) translateZ(-4rem) rotateY(${dir * -32}deg) scale(0.9)`,
+        zIndex: 3,
+        opacity: 1,
+      };
+    }
+    /* farther cards tucked behind / hidden */
+    const dir = d < 0 ? -1 : 1;
+    return {
+      transform: `translateX(calc(-50% + ${dir * 110}%)) translateZ(-10rem) rotateY(${dir * -48}deg) scale(0.82)`,
+      zIndex: 1,
+      opacity: 0,
+      pointerEvents: "none",
+    };
+  }
+
   return (
-    <div className={`demo-cylinder ${useCylinder ? "demo-cylinder--3d" : "demo-cylinder--flat"}`}>
+    <div
+      className={`demo-cylinder ${useCoverFlow ? "demo-cylinder--3d" : "demo-cylinder--flat"}`}
+    >
       <div
         className="demo-cylinder__stage"
         ref={trackRef}
@@ -95,28 +126,27 @@ export function DemoCylinder({ demos = DEMO_EXAMPLES }: Props) {
         <div
           className="demo-cylinder__ring"
           style={
-            useCylinder
-              ? {
-                  transform: `rotateX(8deg) rotateY(${-index * angleStep}deg)`,
-                }
+            useCoverFlow
+              ? undefined
               : {
                   transform: `translateX(${flatOffset})`,
                 }
           }
         >
           {demos.map((demo, i) => {
-            const rot = i * angleStep;
+            const near =
+              useCoverFlow &&
+              (() => {
+                let d = i - index;
+                if (d > count / 2) d -= count;
+                if (d < -count / 2) d += count;
+                return Math.abs(d) <= 1;
+              })();
             return (
               <article
                 key={demo.id}
-                className={`demo-cylinder__card ${i === index ? "is-front" : ""}`}
-                style={
-                  useCylinder
-                    ? {
-                        transform: `rotateY(${rot}deg) translateZ(18rem)`,
-                      }
-                    : undefined
-                }
+                className={`demo-cylinder__card ${i === index ? "is-front" : ""} ${near ? "is-near" : ""}`}
+                style={coverStyle(i)}
                 aria-hidden={i !== index}
               >
                 <span className="label-pill" data-kind={demo.label}>

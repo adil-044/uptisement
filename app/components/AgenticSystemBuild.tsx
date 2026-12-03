@@ -13,22 +13,13 @@ type Props = {
   steps: SystemStep[];
 };
 
-type CursorPose = {
-  left: string;
-  top: string;
-  label: string;
-};
-
-const CURSORS: CursorPose[] = [
-  { left: "8%", top: "18%", label: "A" },
-  { left: "72%", top: "28%", label: "B" },
-  { left: "42%", top: "68%", label: "C" },
-];
-
 /**
  * Scroll-driven “agentic build” for the five system steps.
  * Step titles/bodies stay plain readable HTML at all times; cursors only decorate.
  * Under 768px or prefers-reduced-motion: simple staggered fade (CSS).
+ *
+ * Desktop: non-overlapping cards (no sticky stack over body copy). Cursors live
+ * in a dedicated chrome rail / corner pockets — never on headings or paragraphs.
  */
 export function AgenticSystemBuild({ steps }: Props) {
   const reduce = useReducedMotion();
@@ -56,9 +47,9 @@ export function AgenticSystemBuild({ steps }: Props) {
       raf = requestAnimationFrame(() => {
         const rect = el.getBoundingClientRect();
         const view = window.innerHeight || 1;
-        const total = Math.max(rect.height - view * 0.35, 1);
+        const total = Math.max(rect.height - view * 0.4, 1);
         const progressed = Math.min(
-          Math.max((-rect.top + view * 0.2) / total, 0),
+          Math.max((-rect.top + view * 0.25) / total, 0),
           0.999,
         );
         setActive(Math.min(steps.length - 1, Math.floor(progressed * steps.length)));
@@ -86,7 +77,6 @@ export function AgenticSystemBuild({ steps }: Props) {
             <li
               key={step.title}
               className={`agentic-build__step ${lit ? "is-lit" : ""} ${current ? "is-current" : ""}`}
-              style={desktop ? { opacity: lit ? 1 : 0.55 } : undefined}
             >
               <article className="agentic-build__card">
                 {desktop ? (
@@ -95,33 +85,50 @@ export function AgenticSystemBuild({ steps }: Props) {
                     <span className="agentic-build__dot" />
                     <span className="agentic-build__dot" />
                     <span className="agentic-build__bar" />
-                  </div>
-                ) : null}
-                <span className="text-sm font-semibold tracking-wide text-[var(--color-lilac)]">
-                  {step.n}
-                </span>
-                <h3 className="mt-3 font-display text-2xl text-[var(--color-text)] md:text-3xl">
-                  {step.title}
-                </h3>
-                <p className="mt-3 max-w-xl text-[var(--color-muted)]">{step.body}</p>
-                {current
-                  ? CURSORS.map((c, ci) => (
-                      <span
-                        key={c.label}
-                        className={`agentic-cursor agentic-cursor--${ci}`}
-                        style={{ left: c.left, top: c.top }}
-                        aria-hidden="true"
-                      >
-                        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    {current ? (
+                      <span className="agentic-cursor agentic-cursor--rail" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
                           <path
                             d="M2 2 L2 14 L6.2 10.4 L9.4 16.2 L11.2 15.3 L8 9.4 L13.5 9.4 Z"
                             fill="currentColor"
                           />
                         </svg>
-                        <i>{c.label}</i>
+                        <i>A</i>
                       </span>
-                    ))
-                  : null}
+                    ) : null}
+                  </div>
+                ) : null}
+                <div className="agentic-build__copy">
+                  <span className="text-sm font-semibold tracking-wide text-[var(--color-lilac)]">
+                    {step.n}
+                  </span>
+                  <h3 className="mt-3 font-display text-2xl text-[var(--color-text)] md:text-3xl">
+                    {step.title}
+                  </h3>
+                  <p className="mt-3 max-w-xl text-[var(--color-muted)]">{step.body}</p>
+                </div>
+                {current ? (
+                  <div className="agentic-build__cursors" aria-hidden="true">
+                    <span className="agentic-cursor agentic-cursor--corner-tl">
+                      <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
+                        <path
+                          d="M2 2 L2 14 L6.2 10.4 L9.4 16.2 L11.2 15.3 L8 9.4 L13.5 9.4 Z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                      <i>B</i>
+                    </span>
+                    <span className="agentic-cursor agentic-cursor--corner-br">
+                      <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
+                        <path
+                          d="M2 2 L2 14 L6.2 10.4 L9.4 16.2 L11.2 15.3 L8 9.4 L13.5 9.4 Z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                      <i>C</i>
+                    </span>
+                  </div>
+                ) : null}
               </article>
             </li>
           );

@@ -127,21 +127,21 @@ export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden pb-20 pt-28 md:pb-28 md:pt-36">
+      <section className="relative overflow-hidden pb-28 pt-24 md:pb-28 md:pt-36 max-md:pb-[calc(7.5rem+env(safe-area-inset-bottom))]">
         <SoftAurora />
-        <div className="container-x wrap relative z-10 grid items-start gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,23rem)]">
+        <div className="container-x wrap relative z-10 grid items-start gap-10 md:gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,23rem)]">
           <div>
             <p className="eyebrow">
               Owner-run trades and salons · Southern Ontario
             </p>
             <MaskedHeading
               priority
-              className="mt-5 max-w-[16ch] font-display text-[clamp(2.4rem,6.2vw,4.8rem)] leading-[0.95]"
+              className="mt-3 max-w-[16ch] font-display text-[clamp(2.1rem,6.2vw,4.8rem)] leading-[0.95] md:mt-5"
             >
               They called or messaged. Then they booked someone else.
             </MaskedHeading>
             <Reveal delay={0.15}>
-              <p className="section-lede mt-6 text-lg md:text-xl">
+              <p className="section-lede mt-4 text-base md:mt-6 md:text-xl">
                 When you&apos;re on a job or in the chair, enquiries sit
                 unanswered — and that work goes to the next person who replies.
                 Uptisement sets up a system that captures the enquiry, responds
@@ -152,33 +152,34 @@ export default function HomePage() {
               </p>
             </Reveal>
             <Reveal delay={0.22}>
-              <div className="mt-8 grid gap-3 sm:grid-cols-2">
+              {/* Side-by-side on mobile so both path cards clear the sticky bar */}
+              <div className="mt-5 grid grid-cols-2 gap-2 md:mt-8 md:gap-3">
                 <Link
                   href="/trades/"
-                  className="spotlight-card block p-5 transition hover:border-[var(--color-lilac)]"
+                  className="spotlight-card block p-3 transition hover:border-[var(--color-lilac)] md:p-5"
                 >
-                  <p className="font-display text-xl text-[var(--color-text)]">
+                  <p className="font-display text-lg text-[var(--color-text)] md:text-xl">
                     I run a trade
                   </p>
-                  <p className="mt-2 text-sm text-[var(--color-muted)]">
+                  <p className="mt-1.5 text-xs text-[var(--color-muted)] md:mt-2 md:text-sm">
                     Missed calls and quote requests that never become jobs.
                   </p>
                 </Link>
                 <Link
                   href="/salons/"
-                  className="spotlight-card block p-5 transition hover:border-[var(--color-lilac)]"
+                  className="spotlight-card block p-3 transition hover:border-[var(--color-lilac)] md:p-5"
                 >
-                  <p className="font-display text-xl text-[var(--color-text)]">
+                  <p className="font-display text-lg text-[var(--color-text)] md:text-xl">
                     I run a salon or chair
                   </p>
-                  <p className="mt-2 text-sm text-[var(--color-muted)]">
+                  <p className="mt-1.5 text-xs text-[var(--color-muted)] md:mt-2 md:text-sm">
                     People enquire or DM, then never book.
                   </p>
                 </Link>
               </div>
             </Reveal>
           </div>
-          <div className="relative z-10">
+          <div className="relative z-10 max-md:pb-[calc(1rem+env(safe-area-inset-bottom))]">
             <DemoForm id="demo-hero" compact />
           </div>
         </div>
