@@ -15,6 +15,22 @@ export type BlogPost = {
 
 export const POSTS: BlogPost[] = [
   {
+    slug: "hvac-website-design-checklist",
+    title: "HVAC Website Design Checklist for Ontario | Uptisement",
+    headline: "HVAC website design: what to put on it so the phone rings",
+    description:
+      "What an HVAC website needs so the phone rings: a checklist for Ontario heating and cooling companies, what's a waste of money, and how to pick a builder.",
+    excerpt:
+      "A good HVAC website answers three questions in the first few seconds on a phone: do you fix my problem, do you come to my town, and how do I reach you right now.",
+    datePublished: "2026-12-03",
+    dateModified: "2026-12-03",
+    dateDisplay: "December 3, 2026",
+    author: "Adil Khatri",
+    ogImage: "/blog/og/hvac-website-design-checklist.png",
+    ogImageAlt:
+      "HVAC website design: what to put on it so the phone rings — Uptisement",
+  },
+  {
     slug: "do-i-own-my-website-and-domain",
     title: "Do I Own My Website and Domain? What to Check | Uptisement",
     headline:
