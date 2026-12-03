@@ -525,7 +525,7 @@
     color: var(--color-muted);
   }
 
-  .label-pill[data-kind="Demo by Uptisement"] {
+  .label-pill[data-kind^="Demo"] {
     border-color: color-mix(in srgb, var(--color-purple) 35%, var(--color-border));
     background: color-mix(in srgb, var(--color-purple) 10%, transparent);
     color: var(--color-accent-text);

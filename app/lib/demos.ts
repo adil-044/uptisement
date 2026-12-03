@@ -4,41 +4,58 @@ export type DemoExample = {
   href: string;
   image: string;
   blurb: string;
-  label: "Demo by Uptisement";
+  /** Short honest label — always a demo, never a client result. */
+  label: string;
 };
 
 /** Public demo examples only — never framed as client results. */
 export const DEMO_EXAMPLES: DemoExample[] = [
   {
-    id: "window-protect",
-    name: "Window Protect",
-    href: "https://windowprotect-demo.vercel.app",
-    image: "/demos/shots/window-protect.png",
-    blurb: "Trade demo — booking-first layout for window and door work.",
-    label: "Demo by Uptisement",
+    id: "emergency-hvac-ottawa",
+    name: "Emergency HVAC Ottawa",
+    href: "https://adil-044.github.io/emergency-hvac-ottawa/",
+    image: "/demos/shots/emergency-hvac-ottawa.png",
+    blurb: "Trade demo — after-hours HVAC booking path for Ottawa.",
+    label: "Demo: HVAC",
   },
   {
-    id: "kvstylez",
-    name: "Kvstylez",
-    href: "https://kvstylezz-demo.vercel.app",
-    image: "/demos/shots/kvstylez.png",
-    blurb: "Salon demo — phone-first booking for a chair and suite.",
-    label: "Demo by Uptisement",
+    id: "roofer-estimator-demo",
+    name: "Roofer estimator",
+    href: "https://adil-044.github.io/roofer-estimator-demo/",
+    image: "/demos/shots/roofer-estimator-demo.png",
+    blurb: "Trade demo — rough quote estimate a homeowner can request online.",
+    label: "Demo: Roofing",
   },
   {
-    id: "roofing",
-    name: "Trade roofing",
-    href: "/demos/roofing.html",
-    image: "/demos/shots/roofing.png",
-    blurb: "Fictional roofer concept — urgency layout with a clear book path.",
-    label: "Demo by Uptisement",
+    id: "og-barbershop-demo",
+    name: "OG Barbershop Kitchener",
+    href: "https://adil-044.github.io/og-barbershop-demo/",
+    image: "/demos/shots/og-barbershop-demo.png",
+    blurb: "Salon demo — phone-first booking for a barbershop chair.",
+    label: "Demo: Barbershop",
   },
   {
-    id: "estimator",
-    name: "Quote estimate",
-    href: "/demos/estimator.html",
-    image: "/demos/shots/estimator.png",
-    blurb: "Demo of a rough price range a customer can request online.",
-    label: "Demo by Uptisement",
+    id: "john-a-atelier",
+    name: "John A Barbershop London",
+    href: "https://adil-044.github.io/john-a-atelier/",
+    image: "/demos/shots/john-a-atelier.png",
+    blurb: "Salon demo — booking-first layout for a London barbershop.",
+    label: "Demo: Barbershop",
+  },
+  {
+    id: "beaumore-demo",
+    name: "Beau More Nails & Spa",
+    href: "https://adil-044.github.io/beaumore-demo/",
+    image: "/demos/shots/beaumore-demo.png",
+    blurb: "Salon demo — nails and spa booking on a phone.",
+    label: "Demo: Nails & Spa",
+  },
+  {
+    id: "magnolia-spa-ottawa",
+    name: "Magnolia Spa Ottawa",
+    href: "https://adil-044.github.io/magnolia-spa-ottawa/",
+    image: "/demos/shots/magnolia-spa-ottawa.png",
+    blurb: "Salon demo — spa services with a clear way to book.",
+    label: "Demo: Spa",
   },
 ];
