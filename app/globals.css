@@ -1018,7 +1018,7 @@
 
   .price-row {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: baseline;
     justify-content: space-between;
     gap: 1rem;
@@ -1026,6 +1026,17 @@
     border-radius: 1.25rem;
     background: var(--color-surface);
     padding: 1.35rem 1.4rem;
+  }
+
+  .price-row > :first-child {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .price-row > :last-child {
+    flex: 0 0 auto;
+    text-align: right;
+    white-space: nowrap;
   }
 
   .price-row--featured {
