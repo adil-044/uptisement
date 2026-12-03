@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { BOOK_URL } from "./lib/config";
+import { AgenticSystemBuild } from "./components/AgenticSystemBuild";
 import { CardStack } from "./components/CardStack";
 import { DemoForm } from "./components/DemoForm";
 import { DemoFormSection } from "./components/DemoFormSection";
@@ -8,12 +10,25 @@ import { FAQList } from "./components/FAQList";
 import { LogoLoop } from "./components/LogoLoop";
 import { MaskedHeading } from "./components/MaskedHeading";
 import { ParallaxStrip } from "./components/ParallaxStrip";
+import { PricingFlythrough } from "./components/PricingFlythrough";
 import { Reveal } from "./components/Reveal";
-import { ScrollStack } from "./components/ScrollStack";
 import { SoftAurora } from "./components/SoftAurora";
 import { SpotlightCard } from "./components/SpotlightCard";
 import { WordReveal } from "./components/WordReveal";
 import { REVIEWS } from "./lib/reviews";
+
+const DemoCylinder = dynamic(
+  () =>
+    import("./components/DemoCylinder").then((mod) => mod.DemoCylinder),
+  {
+    ssr: true,
+    loading: () => (
+      <div className="demo-cylinder demo-cylinder--flat" aria-hidden="true">
+        <div className="demo-cylinder__stage" />
+      </div>
+    ),
+  },
+);
 
 export const metadata: Metadata = {
   title: {
@@ -252,7 +267,7 @@ export default function HomePage() {
             </p>
           </Reveal>
           <div className="mt-12">
-            <ScrollStack items={SYSTEM_STEPS} />
+            <AgenticSystemBuild steps={SYSTEM_STEPS} />
           </div>
           <Reveal delay={0.1}>
             <p className="mt-10 max-w-3xl text-[var(--color-muted)]">
@@ -428,10 +443,29 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Pricing */}
-      <section className="section border-t border-[var(--color-border)]">
+      {/* Demo examples — cylinder / swipe carousel */}
+      <section className="section border-t border-[var(--color-border)] overflow-x-clip">
         <div className="container-x wrap">
           <Reveal>
+            <p className="eyebrow">Demo examples</p>
+            <h2 className="mt-4 max-w-2xl font-display text-4xl text-[var(--color-text)] md:text-5xl">
+              See labelled demos, not case studies.
+            </h2>
+            <p className="section-lede mt-4 max-w-3xl text-lg">
+              These are demo builds by Uptisement. They are not client results,
+              and they do not show measured booking lifts.
+            </p>
+          </Reveal>
+          <div className="mt-10">
+            <DemoCylinder />
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing — entered once via 3D flythrough (fade on mobile / reduced motion) */}
+      <PricingFlythrough>
+        <section className="section border-t border-[var(--color-border)]">
+          <div className="container-x wrap">
             <h2 className="font-display text-4xl text-[var(--color-text)] md:text-5xl">
               What it costs
             </h2>
@@ -440,11 +474,10 @@ export default function HomePage() {
               fees. No results-based refund, because we are not attaching a
               target to the starter.
             </p>
-          </Reveal>
-          <div className="mt-10 grid gap-3">
-            {PRICING.map((row, i) => (
-              <Reveal key={row.label} delay={i * 0.05}>
+            <div className="mt-10 grid gap-3">
+              {PRICING.map((row, i) => (
                 <div
+                  key={row.label}
                   className={`price-row ${i === 0 ? "price-row--featured" : ""}`}
                 >
                   <div>
@@ -461,28 +494,28 @@ export default function HomePage() {
                     {row.value}
                   </p>
                 </div>
-              </Reveal>
-            ))}
+              ))}
+            </div>
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              <Link href="/pricing/" className="link-plain">
+                Full pricing →
+              </Link>
+              <Link href="/#claim-demo" className="link-plain">
+                Get a free demo
+              </Link>
+              <a
+                href={BOOK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-book
+                className="link-plain"
+              >
+                Book a 30-minute call →
+              </a>
+            </div>
           </div>
-          <div className="mt-6 flex flex-wrap items-center gap-4">
-            <Link href="/pricing/" className="link-plain">
-              Full pricing →
-            </Link>
-            <Link href="/#claim-demo" className="link-plain">
-              Get a free demo
-            </Link>
-            <a
-              href={BOOK_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-book
-              className="link-plain"
-            >
-              Book a 30-minute call →
-            </a>
-          </div>
-        </div>
-      </section>
+        </section>
+      </PricingFlythrough>
 
       {/* FAQ */}
       <section className="section">

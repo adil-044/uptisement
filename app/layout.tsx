@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ClarityEvents } from "./components/ClarityEvents";
 import { ClarityInit } from "./components/ClarityInit";
+import { ClipPathReveal } from "./components/ClipPathReveal";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { JsonLd } from "./components/JsonLd";
@@ -83,6 +84,7 @@ export default function RootLayout({
             <ClarityEvents />
             <SmoothScroll />
             <ScrollProgress />
+            <ClipPathReveal />
             <JsonLd />
             <a className="skip-link" href="#content">
               Skip to content
