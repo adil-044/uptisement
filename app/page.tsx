@@ -445,7 +445,10 @@ export default function HomePage() {
       </section>
 
       {/* Demo examples — cylinder / swipe carousel */}
-      <section className="section border-t border-[var(--color-border)] overflow-x-clip">
+      <section
+        id="demo-examples"
+        className="section section--demo-examples border-t border-[var(--color-border)] overflow-x-clip"
+      >
         <div className="container-x wrap">
           <Reveal>
             <p className="eyebrow">Demo examples</p>

@@ -16,20 +16,36 @@ type Props = {
   demos?: DemoExample[];
 };
 
+const AUTO_MS = 4200;
+const RESUME_MS = 2000;
+
 /**
  * Demo examples carousel.
  * Desktop (≥768 + motion OK): cover-flow with mild 3D — full front card, neighbours peek.
  * Mobile / reduced-motion: flat horizontal swipe with neighbours peeking.
+ * Slow continuous auto-advance unless reduced-motion; pauses on hover/touch,
+ * while off-screen, or when the tab is hidden; resumes after RESUME_MS.
  */
 export function DemoCylinder({ demos = DEMO_EXAMPLES }: Props) {
   const reduce = useReducedMotion();
   const [isDesktop, setIsDesktop] = useState(false);
   const [index, setIndex] = useState(0);
+  const [inView, setInView] = useState(true);
+  const [tabVisible, setTabVisible] = useState(true);
+  const [userPaused, setUserPaused] = useState(false);
+
+  const rootRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef({
     active: false,
     startX: 0,
+    moved: false,
   });
-  const trackRef = useRef<HTMLDivElement>(null);
+  const resumeTimer = useRef<number | null>(null);
+  const indexRef = useRef(0);
+
+  useEffect(() => {
+    indexRef.current = index;
+  }, [index]);
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 768px)");
@@ -39,8 +55,47 @@ export function DemoCylinder({ demos = DEMO_EXAMPLES }: Props) {
     return () => mq.removeEventListener("change", sync);
   }, []);
 
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setInView(Boolean(entry?.isIntersecting)),
+      { threshold: 0.2 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const onVis = () => setTabVisible(document.visibilityState === "visible");
+    onVis();
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, []);
+
   const count = demos.length;
   const useCoverFlow = isDesktop && !reduce;
+  const autoPlay = !reduce && inView && tabVisible && !userPaused;
+
+  const clearResume = useCallback(() => {
+    if (resumeTimer.current != null) {
+      window.clearTimeout(resumeTimer.current);
+      resumeTimer.current = null;
+    }
+  }, []);
+
+  const pauseForUser = useCallback(() => {
+    clearResume();
+    setUserPaused(true);
+  }, [clearResume]);
+
+  const scheduleResume = useCallback(() => {
+    clearResume();
+    resumeTimer.current = window.setTimeout(() => {
+      setUserPaused(false);
+      resumeTimer.current = null;
+    }, RESUME_MS);
+  }, [clearResume]);
 
   const go = useCallback(
     (next: number) => {
@@ -50,35 +105,66 @@ export function DemoCylinder({ demos = DEMO_EXAMPLES }: Props) {
     [count],
   );
 
+  useEffect(() => {
+    if (!autoPlay || count < 2) return;
+    const id = window.setInterval(() => {
+      go(indexRef.current + 1);
+    }, AUTO_MS);
+    return () => window.clearInterval(id);
+  }, [autoPlay, count, go]);
+
+  useEffect(() => () => clearResume(), [clearResume]);
+
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    /* Don't steal clicks on links/buttons inside cards */
+    const target = e.target as HTMLElement | null;
+    if (target?.closest("a, button")) return;
+
+    pauseForUser();
     dragRef.current = {
       active: true,
       startX: e.clientX,
+      moved: false,
     };
     e.currentTarget.setPointerCapture(e.pointerId);
   };
 
   const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (!dragRef.current.active) return;
+    if (Math.abs(e.clientX - dragRef.current.startX) > 8) {
+      dragRef.current.moved = true;
+    }
   };
 
   const onPointerUp = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (!dragRef.current.active) return;
+    if (!dragRef.current.active) {
+      /* link click path — still schedule resume if we paused somehow */
+      return;
+    }
     const dx = e.clientX - dragRef.current.startX;
+    const moved = dragRef.current.moved;
     dragRef.current.active = false;
     if (dx > 48) go(index - 1);
     else if (dx < -48) go(index + 1);
+    if (moved || Math.abs(dx) > 8) {
+      scheduleResume();
+    } else {
+      scheduleResume();
+    }
+  };
+
+  const onPointerCancel = () => {
+    dragRef.current.active = false;
+    scheduleResume();
   };
 
   const flatOffset = useMemo(() => {
-    /* centre the active card; neighbours peek */
     return `calc(50% - 9.5rem - ${index * 19.5}rem)`;
   }, [index]);
 
   function coverStyle(i: number): CSSProperties | undefined {
     if (!useCoverFlow) return undefined;
     const offset = i - index;
-    /* wrap shortest distance for continuous feel */
     let d = offset;
     if (d > count / 2) d -= count;
     if (d < -count / 2) d += count;
@@ -98,7 +184,6 @@ export function DemoCylinder({ demos = DEMO_EXAMPLES }: Props) {
         opacity: 1,
       };
     }
-    /* farther cards tucked behind / hidden */
     const dir = d < 0 ? -1 : 1;
     return {
       transform: `translateX(calc(-50% + ${dir * 110}%)) translateZ(-10rem) rotateY(${dir * -48}deg) scale(0.82)`,
@@ -110,18 +195,25 @@ export function DemoCylinder({ demos = DEMO_EXAMPLES }: Props) {
 
   return (
     <div
+      ref={rootRef}
       className={`demo-cylinder ${useCoverFlow ? "demo-cylinder--3d" : "demo-cylinder--flat"}`}
+      onMouseEnter={() => {
+        if (isDesktop) pauseForUser();
+      }}
+      onMouseLeave={() => {
+        if (isDesktop) scheduleResume();
+      }}
     >
       <div
         className="demo-cylinder__stage"
-        ref={trackRef}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
+        onPointerCancel={onPointerCancel}
         role="region"
         aria-roledescription="carousel"
         aria-label="Demo examples"
+        aria-live="off"
       >
         <div
           className="demo-cylinder__ring"
@@ -178,6 +270,13 @@ export function DemoCylinder({ demos = DEMO_EXAMPLES }: Props) {
                   }
                   className="link-plain mt-3 inline-flex"
                   tabIndex={i === index ? 0 : -1}
+                  onPointerDown={(e) => {
+                    /* Keep links clickable; pause while interacting */
+                    e.stopPropagation();
+                    pauseForUser();
+                  }}
+                  onClick={() => scheduleResume()}
+                  onBlur={() => scheduleResume()}
                 >
                   Open demo →
                 </a>
@@ -192,7 +291,11 @@ export function DemoCylinder({ demos = DEMO_EXAMPLES }: Props) {
           type="button"
           className="demo-cylinder__nav"
           aria-label="Previous demo"
-          onClick={() => go(index - 1)}
+          onClick={() => {
+            pauseForUser();
+            go(index - 1);
+            scheduleResume();
+          }}
         >
           ←
         </button>
@@ -205,7 +308,11 @@ export function DemoCylinder({ demos = DEMO_EXAMPLES }: Props) {
               aria-selected={i === index}
               aria-label={`Show ${demo.name}`}
               className={`demo-cylinder__dot ${i === index ? "is-active" : ""}`}
-              onClick={() => go(i)}
+              onClick={() => {
+                pauseForUser();
+                go(i);
+                scheduleResume();
+              }}
             />
           ))}
         </div>
@@ -213,7 +320,11 @@ export function DemoCylinder({ demos = DEMO_EXAMPLES }: Props) {
           type="button"
           className="demo-cylinder__nav"
           aria-label="Next demo"
-          onClick={() => go(index + 1)}
+          onClick={() => {
+            pauseForUser();
+            go(index + 1);
+            scheduleResume();
+          }}
         >
           →
         </button>
