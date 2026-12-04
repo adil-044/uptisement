@@ -403,7 +403,7 @@ export default function WebsiteHostingMaintenanceCanadaPostPage() {
                 </li>
               </ul>
               <p>
-                We host online stores too. For store hosting, or anything else after launch, book a 15-minute call. The $30 is listed as hosting plus admin access, so if you use a paid booking tool or business email, budget for those on their own. To see how this stacks up against DIY builders, agencies and freelancers, see our <Link href="/compare/">comparison page</Link>.
+                We host online stores too. For store hosting, or anything else after launch, book a 30-minute call. The $30 is listed as hosting plus admin access, so if you use a paid booking tool or business email, budget for those on their own. To see how this stacks up against DIY builders, agencies and freelancers, see our <Link href="/compare/">comparison page</Link>.
               </p>
             </Reveal>
 
