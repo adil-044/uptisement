@@ -399,7 +399,7 @@ export default function WebsiteCostOntarioPostPage() {
                   <strong>$30 a month for hosting.</strong> That covers a website
                   of up to 5 pages, plus admin access so you can log in and
                   manage the site yourself. We host online stores too; ask about
-                  them on a 15-minute call.
+                  them on a 30-minute call.
                 </li>
                 <li>
                   <strong>You own your website and your domain.</strong>
@@ -454,7 +454,7 @@ export default function WebsiteCostOntarioPostPage() {
                   <strong>Optional automations, later.</strong> Missed-call
                   text-back, instant quote ranges you approve before they go out,
                   review requests and booking reminders. At Uptisement these are
-                  priced on a 15-minute call, and you can start with one.
+                  priced on a 30-minute call, and you can start with one.
                 </li>
               </ul>
               <p>

@@ -112,7 +112,7 @@
     for (const line of preLines) await botSay(line);
     await botSay("Pick a time that works — reply BOOKED when it’s on the calendar.", {
       link: true,
-      linkLabel: "Book a 15-min call with Adil",
+      linkLabel: "Book a 30-min call with Adil",
     });
     setChips([
       { label: "BOOKED ✓", value: "BOOKED" },
@@ -288,7 +288,7 @@
                 : "that";
         await botSay(`Got it — ${label}.`);
         await botSay("We’ll map a done-for-you flow on the call so scope (and price) stay honest.");
-        return sendBook(["Book a 15-min call with Adil:"]);
+        return sendBook(["Book a 30-min call with Adil:"]);
       }
 
       if (state.step === "done") {

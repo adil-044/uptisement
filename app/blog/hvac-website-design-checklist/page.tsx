@@ -278,7 +278,13 @@ export default function HvacWebsiteDesignChecklistPostPage() {
                   <strong>The same name, phone and service area</strong> on your site, your Google Business Profile and your trucks.
                 </li>
                 <li>
-                  <strong>The domain in your name and your own login,</strong> so you don&apos;t lose the site if your web person disappears.
+                  <strong>
+                    <Link href="/blog/do-i-own-my-website-and-domain/">
+                      The domain in your name
+                    </Link>{" "}
+                    and your own login,
+                  </strong>{" "}
+                  so you don&apos;t lose the site if your web person disappears.
                 </li>
               </ul>
             </Reveal>
