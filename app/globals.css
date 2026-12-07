@@ -772,7 +772,8 @@
 
   .blog-prose p,
   .blog-prose ul,
-  .blog-prose ol {
+  .blog-prose ol,
+  .blog-prose blockquote {
     margin-top: 1rem;
   }
 
@@ -781,6 +782,13 @@
     padding-left: 1.25rem;
     display: grid;
     gap: 0.65rem;
+  }
+
+  .blog-prose blockquote {
+    border-left: 2px solid var(--color-border);
+    padding-left: 1rem;
+    color: var(--color-text);
+    font-style: italic;
   }
 
   .blog-prose strong {

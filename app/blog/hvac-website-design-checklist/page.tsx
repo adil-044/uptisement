@@ -258,6 +258,13 @@ export default function HvacWebsiteDesignChecklistPostPage() {
               <p>
                 Lots of people can&apos;t call from work, and you can&apos;t answer from under a furnace. Give them a short request form: name, phone, town, what&apos;s wrong, and when they&apos;re free. For replacement quotes, asking for the system&apos;s age and fuel type saves you a call. Whatever they send should reach your phone right away, not an inbox you check on Friday.
               </p>
+              <p>
+                If you miss calls on the job, see{" "}
+                <Link href="/blog/missed-call-text-back-for-trades/">
+                  Missed-call text-back for trades
+                </Link>
+                .
+              </p>
 
               <h3>The technical basics</h3>
               <p>Your web person should handle these:</p>
