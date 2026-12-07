@@ -15,6 +15,23 @@ export type BlogPost = {
 
 export const POSTS: BlogPost[] = [
   {
+    slug: "missed-call-text-back-for-trades",
+    title: "Missed Call Text Back for Trades: Worth It in Ontario?",
+    headline:
+      "Missed-call text-back for trades: is it worth it, and is it legal in Canada?",
+    description:
+      "What missed-call text-back does, what your phone does free, when it isn't worth it, what CASL says, and how to tell if it's booking jobs for your trade.",
+    excerpt:
+      "Missed-call text-back sends an automatic text to anyone whose call you don't answer, so they hear from you in seconds instead of moving on to the next company.",
+    datePublished: "2026-12-07",
+    dateModified: "2026-12-07",
+    dateDisplay: "December 7, 2026",
+    author: "Adil Khatri",
+    ogImage: "/blog/og/missed-call-text-back-for-trades.png",
+    ogImageAlt:
+      "Missed-call text-back for trades: is it worth it, and is it legal in Canada? — Uptisement",
+  },
+  {
     slug: "hvac-website-design-checklist",
     title: "HVAC Website Design Checklist for Ontario | Uptisement",
     headline: "HVAC website design: what to put on it so the phone rings",
@@ -23,7 +40,7 @@ export const POSTS: BlogPost[] = [
     excerpt:
       "A good HVAC website answers three questions in the first few seconds on a phone: do you fix my problem, do you come to my town, and how do I reach you right now.",
     datePublished: "2026-12-03",
-    dateModified: "2026-12-04",
+    dateModified: "2026-12-07",
     dateDisplay: "December 3, 2026",
     author: "Adil Khatri",
     ogImage: "/blog/og/hvac-website-design-checklist.png",
