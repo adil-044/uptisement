@@ -67,6 +67,17 @@ const FAQ_ITEMS = [
       "It can be, if the fee comes with a written list of work, like updates, backups, monitoring and some edit time, and the site brings you leads. If you can edit your own site and your platform handles updates, you may only need hosting.",
   },
   {
+    question: "What should a monthly website maintenance package include?",
+    answer:
+      "At minimum: hosting with SSL, backups you could restore, software updates, a check that the site is up, regular tests of your contact and booking forms, and a stated amount of edit time with a turnaround. Ask for a short monthly note saying what was checked, fixed and changed.",
+  },
+  {
+    question:
+      "Can a website maintenance package guarantee more customers or a higher Google ranking?",
+    answer:
+      "No. Maintenance keeps the site working, so enquiries can reach you, but jobs and bookings also depend on your prices, reviews and how fast you reply. Google's own guidance says no one can guarantee a #1 ranking on Google.",
+  },
+  {
     question: "What does Uptisement hosting include?",
     answer:
       "Hosting is $30 a month for a website of up to 5 pages, plus admin access so you can manage your site yourself. It's month to month with no contract, you can cancel with 30 days' notice, and you keep your site and domain.",
@@ -161,6 +172,8 @@ export default function WebsiteHostingMaintenanceCanadaPostPage() {
             <p className="mt-5 text-sm text-[var(--color-muted)]">
               By Adil Khatri, founder of Uptisement · Published{" "}
               <time dateTime="2026-11-29">November 29, 2026</time>
+              {" "}· Updated{" "}
+              <time dateTime="2026-12-09">December 9, 2026</time>
             </p>
           </div>
         </section>
@@ -172,7 +185,7 @@ export default function WebsiteHostingMaintenanceCanadaPostPage() {
                 <strong>Short answer:</strong> For a simple small-business site in Canada, the costs you can&apos;t avoid (domain, hosting and SSL) can be as low as about $11 to $30 a month, going by prices Canadian hosts and site builders publish. Professional maintenance plans are a separate, optional layer: Canadian guides put basic care plans at roughly $100 to $250 a month. Whatever you pay, the monthly fee should come with a written list of what it covers, and you should own your domain and site.
               </p>
               <p>
-                The website cost per month in Canada is the number most quotes skip past, yet it&apos;s the bill you keep paying for years. I run Uptisement, so I have a stake here too. Below is every recurring cost line by line, what a &quot;hosting and maintenance&quot; fee should include, the red flags, and the questions to ask first. If you want the one-time build price instead, I covered that in{" "}
+                The website cost per month in Canada is the number most quotes skip past, yet it&apos;s the bill you keep paying for years. I run Uptisement, so I have a stake here too. Below is every recurring cost line by line, what a monthly website maintenance package should include and how to tell if it&apos;s doing its job, the red flags, and the questions to ask first. If you want the one-time build price instead, I covered that in{" "}
                 <Link href="/blog/website-cost-small-business-ontario/">
                   how much a website costs for a small business in Ontario
                 </Link>
@@ -331,6 +344,201 @@ export default function WebsiteHostingMaintenanceCanadaPostPage() {
               </ul>
               <p>
                 One Ontario extra: under the AODA, businesses and non-profits with 50 or more employees must make public websites meet WCAG 2.0 Level AA. Most small trades and salons are below that size, but it&apos;s still worth asking whether new pages are checked.
+              </p>
+            </Reveal>
+
+            <Reveal>
+              <h2>
+                What a monthly website maintenance package should include (and
+                what you should get for it)
+              </h2>
+              <p>
+                A list of tasks is only half the answer. For a trade or a salon,
+                the website has one job: turn people who find you into calls,
+                quote requests and bookings. So a monthly website maintenance
+                package is worth paying for when each item on it protects that
+                job, and you can check it.
+              </p>
+              <p>
+                Here&apos;s what to expect, what it should get you, how to check
+                it, and what you have to do on your side.
+              </p>
+              <ol>
+                <li>
+                  <strong>
+                    Your contact form, quote form and booking link are tested.
+                  </strong>
+                  <ul>
+                    <li>
+                      <strong>What you get:</strong> enquiries that actually
+                      reach you. A form that quietly stops sending, or a booking
+                      button that points to an old link, costs you work and you
+                      never find out.
+                    </li>
+                    <li>
+                      <strong>How to check:</strong> once a month, send a test
+                      enquiry yourself from your phone and confirm it lands
+                      where it should. Ask your provider to tell you when they
+                      last tested each form and booking link.
+                    </li>
+                    <li>
+                      <strong>Your part:</strong> tell them where enquiries
+                      should go (which email, which phone), and tell them when
+                      you change booking tools, so the button points to the
+                      right place.
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <strong>
+                    The phone number works as a tap-to-call button on a phone.
+                  </strong>
+                  <ul>
+                    <li>
+                      <strong>What you get:</strong> fewer missed calls from
+                      people who found you on their phone and couldn&apos;t
+                      reach you in one tap.
+                    </li>
+                    <li>
+                      <strong>How to check:</strong> open your site on your own
+                      phone, tap the number, and make sure it dials the right
+                      line.
+                    </li>
+                    <li>
+                      <strong>Your part:</strong> when someone calls, ask
+                      &quot;how did you hear about us?&quot; and jot it down.
+                      That&apos;s the simplest way to know whether calls come
+                      from the website.
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <strong>
+                    Hours, prices, services and service areas stay current.
+                  </strong>
+                  <ul>
+                    <li>
+                      <strong>What you get:</strong> fewer wasted calls about
+                      work you don&apos;t do or towns you don&apos;t cover, and
+                      fewer people turning up on the wrong day.
+                    </li>
+                    <li>
+                      <strong>How to check:</strong> every page should match
+                      what you&apos;d say on the phone today. Ask how quickly
+                      changes are made after you send them, and get that
+                      turnaround in writing.
+                    </li>
+                    <li>
+                      <strong>Your part:</strong> send changes when they happen
+                      (new price, holiday hours, a new stylist, a town
+                      you&apos;ve stopped covering), or make them yourself if
+                      you have admin access.
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <strong>The site stays up and loads on a phone.</strong>
+                  <ul>
+                    <li>
+                      <strong>What you get:</strong> people can reach you at
+                      the moment they&apos;re looking, which is often from a
+                      phone on mobile data.
+                    </li>
+                    <li>
+                      <strong>How to check:</strong> ask whether anyone is told
+                      when the site goes down, and whether they&apos;ll tell you
+                      how long it was down. Now and then, open the site on your
+                      phone with Wi-Fi off.
+                    </li>
+                    <li>
+                      <strong>Your part:</strong> tell your provider straight
+                      away if a customer says the site isn&apos;t loading.
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <strong>Backups you could actually restore.</strong>
+                  <ul>
+                    <li>
+                      <strong>What you get:</strong> a bad update or a mistake
+                      doesn&apos;t take your site offline for days.
+                    </li>
+                    <li>
+                      <strong>How to check:</strong> ask how often backups run,
+                      where they&apos;re kept, and when a restore was last
+                      tested.
+                    </li>
+                    <li>
+                      <strong>Your part:</strong> nothing, apart from asking
+                      the question before you sign.
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <strong>A short monthly note in plain words.</strong>
+                  <ul>
+                    <li>
+                      <strong>What you get:</strong> you know what you paid
+                      for. It should say what was checked, what was fixed, what
+                      changed, and how many form enquiries and booking clicks
+                      came through, if those are tracked.
+                    </li>
+                    <li>
+                      <strong>How to check:</strong> if there&apos;s no note,
+                      ask for one. If the provider can&apos;t tell you what they
+                      did this month, that&apos;s the answer.
+                    </li>
+                    <li>
+                      <strong>Your part:</strong> add what only you know: how
+                      many of those enquiries became booked jobs or
+                      appointments. That&apos;s the number that tells you if the
+                      site pays for itself.
+                    </li>
+                  </ul>
+                </li>
+              </ol>
+              <p>
+                If you&apos;d like to see how often people find you on Google
+                and click through,{" "}
+                <a
+                  href="https://support.google.com/webmasters/answer/9128668"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Google Search Console
+                </a>{" "}
+                is a free Google service that shows the searches your site
+                appears for. Your provider can set it up in your name so you
+                keep access.
+              </p>
+
+              <h3>What a maintenance package can&apos;t honestly promise</h3>
+              <p>
+                A maintenance package keeps the site working. It can&apos;t
+                promise a set number of jobs or bookings, because those also
+                depend on your prices, your reviews, how fast you reply and your
+                area. Be careful with anyone who guarantees rankings:{" "}
+                <a
+                  href="https://developers.google.com/search/docs/fundamentals/do-i-need-seo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Google&apos;s own guide to hiring an SEO
+                </a>{" "}
+                says no one can guarantee a #1 ranking on Google.
+              </p>
+
+              <h3>How this works with Uptisement</h3>
+              <p>
+                Our $30 a month is listed as hosting for a site of up to 5 pages
+                plus admin access, so you can change your own hours, prices and
+                photos. It&apos;s month to month, you can cancel with 30
+                days&apos; notice, and you own your site and domain. We host
+                online stores too. If you want more than hosting after launch,
+                such as missed-call text-back, reminders or review asks, those
+                are priced on a 30-minute call, so you&apos;ll know what&apos;s
+                included before you pay. Details are on our{" "}
+                <Link href="/pricing/">pricing page</Link>.
               </p>
             </Reveal>
 
