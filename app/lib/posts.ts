@@ -66,15 +66,15 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: "website-hosting-maintenance-cost-canada",
-    title: "Website Cost Per Month in Canada: Hosting & Upkeep | Uptisement",
+    title: "Monthly Website Maintenance Packages & Hosting Cost in Canada",
     headline:
       "What should website hosting and maintenance cost per month in Canada?",
     description:
-      "What a website costs per month in Canada, line by line: domain, hosting, SSL, email, booking tools and maintenance, plus red flags and questions to ask.",
+      "What monthly website maintenance packages and hosting cost in Canada, line by line: what a package should include, how to check it works, and red flags.",
     excerpt:
       "For a simple small-business site in Canada, the costs you can't avoid (domain, hosting and SSL) can be as low as about $11 to $30 a month, going by prices Canadian hosts and site builders publish.",
     datePublished: "2026-11-29",
-    dateModified: "2026-12-04",
+    dateModified: "2026-12-09",
     dateDisplay: "November 29, 2026",
     author: "Adil Khatri",
     ogImage: "/blog/og/website-hosting-maintenance-cost-canada.png",
