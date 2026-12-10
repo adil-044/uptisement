@@ -15,6 +15,23 @@ export type BlogPost = {
 
 export const POSTS: BlogPost[] = [
   {
+    slug: "google-business-profile-vs-website",
+    title: "Google Business Profile vs Website for Trades & Salons",
+    headline:
+      "Google Business Profile vs website: does a trade or salon need both?",
+    description:
+      "Found on Google Maps but not booked? Where Business Profile enquiries leak, how to measure it with free Google tools, and when you don't need a website.",
+    excerpt:
+      "Keep your Google Business Profile. Whether you also need a website depends on where Maps enquiries leak before they become booked jobs, and you can measure that for free.",
+    datePublished: "2026-12-10",
+    dateModified: "2026-12-10",
+    dateDisplay: "December 10, 2026",
+    author: "Adil Khatri",
+    ogImage: "/blog/og/google-business-profile-vs-website.png",
+    ogImageAlt:
+      "Google Business Profile vs website: does a trade or salon need both? — Uptisement",
+  },
+  {
     slug: "missed-call-text-back-for-trades",
     title: "Missed Call Text Back for Trades: Worth It in Ontario?",
     headline:
@@ -24,7 +41,7 @@ export const POSTS: BlogPost[] = [
     excerpt:
       "Missed-call text-back sends an automatic text to anyone whose call you don't answer, so they hear from you in seconds instead of moving on to the next company.",
     datePublished: "2026-12-07",
-    dateModified: "2026-12-07",
+    dateModified: "2026-12-10",
     dateDisplay: "December 7, 2026",
     author: "Adil Khatri",
     ogImage: "/blog/og/missed-call-text-back-for-trades.png",

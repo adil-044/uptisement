@@ -501,7 +501,12 @@ export default function MissedCallTextBackForTradesPostPage() {
                 <Link href="/blog/hvac-website-design-checklist/">
                   HVAC website checklist
                 </Link>{" "}
-                covers that part, and most of it applies to any trade.
+                covers that part, and most of it applies to any trade. If most of
+                your calls start on Google Maps, see{" "}
+                <Link href="/blog/google-business-profile-vs-website/">
+                  Google Business Profile vs website
+                </Link>{" "}
+                for how to check where those enquiries leak.
               </p>
             </Reveal>
 
