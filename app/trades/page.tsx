@@ -5,6 +5,7 @@ import { DemoFormSection } from "@/app/components/DemoFormSection";
 import { HaloButton } from "@/app/components/HaloButton";
 import { Reveal } from "@/app/components/Reveal";
 import { MaskedHeading } from "@/app/components/MaskedHeading";
+import { RelatedGuides } from "@/app/components/RelatedGuides";
 import { SpotlightCard } from "@/app/components/SpotlightCard";
 
 export const metadata: Metadata = {
@@ -284,6 +285,40 @@ export default function TradesPage() {
           </div>
         </div>
       </section>
+
+      <RelatedGuides
+        heading="Guides for trades owners"
+        intro="Straight answers to the questions trades owners ask before they change anything."
+        items={[
+          {
+            title:
+              "Missed-call text-back for trades: is it worth it, and is it legal in Canada?",
+            href: "/blog/missed-call-text-back-for-trades/",
+            description:
+              "How to tell whether unanswered calls are costing you jobs, and what Canada's anti-spam rules say about texting back.",
+          },
+          {
+            title: "HVAC website design: what to put on it so the phone rings",
+            href: "/blog/hvac-website-design-checklist/",
+            description:
+              "What a homeowner needs to see on a phone in the first few seconds: that you fix their problem, come to their town, and can be reached right now.",
+          },
+          {
+            title:
+              "Google Business Profile vs website: does a trade or salon need both?",
+            href: "/blog/google-business-profile-vs-website/",
+            description:
+              "Where Google Maps enquiries leak before they become booked jobs, and how to measure it with free Google tools.",
+          },
+          {
+            title:
+              "How much does a website cost for a small business in Ontario? (2026)",
+            href: "/blog/website-cost-small-business-ontario/",
+            description:
+              "Price ranges Ontario firms publish, what drives the cost, and what you pay every month after.",
+          },
+        ]}
+      />
 
       <section className="section pt-0">
         <div className="container-x wrap">
