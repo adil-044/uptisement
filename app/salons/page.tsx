@@ -5,6 +5,7 @@ import { DemoFormSection } from "@/app/components/DemoFormSection";
 import { HaloButton } from "@/app/components/HaloButton";
 import { Reveal } from "@/app/components/Reveal";
 import { MaskedHeading } from "@/app/components/MaskedHeading";
+import { RelatedGuides } from "@/app/components/RelatedGuides";
 import { SpotlightCard } from "@/app/components/SpotlightCard";
 
 export const metadata: Metadata = {
@@ -285,6 +286,34 @@ export default function SalonsPage() {
           </div>
         </div>
       </section>
+
+      <RelatedGuides
+        heading="Guides for salon and chair owners"
+        intro="Straight answers to the questions salon owners ask before they change anything."
+        items={[
+          {
+            title:
+              "Google Business Profile vs website: does a trade or salon need both?",
+            href: "/blog/google-business-profile-vs-website/",
+            description:
+              "Where Google Maps enquiries leak before they're booked, and when your Business Profile plus a booking app is enough.",
+          },
+          {
+            title:
+              "Do you own your website and domain? What to check before you sign",
+            href: "/blog/do-i-own-my-website-and-domain/",
+            description:
+              "How to check that you're the registrant of your domain and can take your site with you if you switch providers.",
+          },
+          {
+            title:
+              "How much does a website cost for a small business in Ontario? (2026)",
+            href: "/blog/website-cost-small-business-ontario/",
+            description:
+              "Price ranges Ontario firms publish, what drives the cost, and what you pay every month after.",
+          },
+        ]}
+      />
 
       <section className="section pt-0">
         <div className="container-x wrap">
