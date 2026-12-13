@@ -340,7 +340,10 @@ export default function GoogleBusinessProfileVsWebsitePostPage() {
                   <strong>The booking link that&apos;s dead or awkward.</strong> For
                   salons, this is the big one: a Book button that opens an app page
                   with old services, no times showing, or a booking tool you stopped
-                  using.
+                  using. If you&apos;re weighing your booking app against a website,
+                  see{" "}
+                  <Link href="/blog/salon-website-vs-booking-app/">
+                    salon website vs booking app</Link>.
                 </li>
                 <li>
                   <strong>The message nobody answers.</strong> A text from the chat
