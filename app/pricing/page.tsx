@@ -4,6 +4,7 @@ import { DemoFormSection } from "@/app/components/DemoFormSection";
 import { FAQList } from "@/app/components/FAQList";
 import { HaloButton } from "@/app/components/HaloButton";
 import { MaskedHeading } from "@/app/components/MaskedHeading";
+import { RelatedGuides } from "@/app/components/RelatedGuides";
 import { Reveal } from "@/app/components/Reveal";
 import { SpotlightCard } from "@/app/components/SpotlightCard";
 
@@ -199,6 +200,34 @@ export default function PricingPage() {
           </div>
         </div>
       </section>
+
+      <RelatedGuides
+        heading="Before you compare prices"
+        intro="Guides to what websites and hosting cost in Canada and what to check before you sign with anyone, including us."
+        items={[
+          {
+            title:
+              "What should website hosting and maintenance cost per month in Canada?",
+            href: "/blog/website-hosting-maintenance-cost-canada/",
+            description:
+              "The monthly costs you can't avoid (domain, hosting and SSL), what a maintenance package should include, and red flags.",
+          },
+          {
+            title:
+              "Do you own your website and domain? What to check before you sign",
+            href: "/blog/do-i-own-my-website-and-domain/",
+            description:
+              "How to check that you're the registrant of your domain and can take your site with you if you switch providers.",
+          },
+          {
+            title:
+              "How much does a website cost for a small business in Ontario? (2026)",
+            href: "/blog/website-cost-small-business-ontario/",
+            description:
+              "Price ranges Ontario firms publish, what drives the cost, and what you pay every month after.",
+          },
+        ]}
+      />
 
       <DemoFormSection />
     </>
