@@ -15,6 +15,23 @@ export type BlogPost = {
 
 export const POSTS: BlogPost[] = [
   {
+    slug: "salon-website-vs-booking-app",
+    title: "Salon Website vs Booking App in Canada: Where Clients Leak",
+    headline:
+      "Salon website vs booking app: where your new clients leak before they book",
+    description:
+      "DMs and price questions that never book, and marketplace fees on clients who could book direct. Track where salon bookings leak and run your own numbers.",
+    excerpt:
+      "Keep your booking app. Whether your salon also needs a website depends on where new clients leak, from unanswered DMs to marketplace fees, and you can count that yourself in four weeks.",
+    datePublished: "2026-12-13",
+    dateModified: "2026-12-13",
+    dateDisplay: "December 13, 2026",
+    author: "Adil Khatri",
+    ogImage: "/blog/og/salon-website-vs-booking-app.png",
+    ogImageAlt:
+      "Salon website vs booking app: where your new clients leak before they book — Uptisement",
+  },
+  {
     slug: "google-business-profile-vs-website",
     title: "Google Business Profile vs Website for Trades & Salons",
     headline:
@@ -24,7 +41,7 @@ export const POSTS: BlogPost[] = [
     excerpt:
       "Keep your Google Business Profile. Whether you also need a website depends on where Maps enquiries leak before they become booked jobs, and you can measure that for free.",
     datePublished: "2026-12-10",
-    dateModified: "2026-12-10",
+    dateModified: "2026-12-13",
     dateDisplay: "December 10, 2026",
     author: "Adil Khatri",
     ogImage: "/blog/og/google-business-profile-vs-website.png",
