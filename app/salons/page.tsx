@@ -78,7 +78,7 @@ const MEASURE_SEE = [
 const MEASURE_PROVIDE = [
   "Your services, service area, and usual availability",
   "Replies to people who are ready to book, and the actual appointment once it's in the calendar",
-  "Anything you want approved before a reminder or review ask goes out",
+  "The wording and timing of reminders and review asks, approved before anything goes out (review asks go to every finished visit, not a hand-picked list)",
 ];
 
 const START_STEPS = [
