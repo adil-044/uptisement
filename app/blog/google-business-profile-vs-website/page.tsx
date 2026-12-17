@@ -507,7 +507,7 @@ export default function GoogleBusinessProfileVsWebsitePostPage() {
               </ul>
               <p>
                 If that&apos;s you, keep your money. Keep your hours, services and
-                photos current, and ask happy customers for reviews the right way:
+                photos current, and ask every customer for reviews the right way:
                 Google&apos;s{" "}
                 <a
                   href="https://support.google.com/contributionpolicy/answer/7400114"
@@ -518,7 +518,13 @@ export default function GoogleBusinessProfileVsWebsitePostPage() {
                 </a>{" "}
                 doesn&apos;t allow offering anything in exchange for a review,
                 discouraging negative reviews, or asking only the customers you expect
-                to leave good ones.
+                to leave good ones. I go through the rules and how to track your asks
+                in{" "}
+                <Link href="/blog/how-to-get-more-google-reviews/">
+                  how to get more Google reviews without breaking Google&apos;s
+                  rules
+                </Link>
+                .
               </p>
             </Reveal>
 

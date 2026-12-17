@@ -15,6 +15,23 @@ export type BlogPost = {
 
 export const POSTS: BlogPost[] = [
   {
+    slug: "how-to-get-more-google-reviews",
+    title: "How to Get More Google Reviews Without Breaking the Rules",
+    headline:
+      "How to get more Google reviews without breaking Google's rules (for Ontario trades and salons)",
+    description:
+      "Ask every customer when the job ends, with Google's own review link. What Google and Canada's Competition Bureau don't allow, and how to track your asks.",
+    excerpt:
+      "Ask every customer the same way when the work is done, with Google's own link. What Google and Canada's Competition Bureau don't allow, and how to count whether the ask is really happening.",
+    datePublished: "2026-12-17",
+    dateModified: "2026-12-17",
+    dateDisplay: "December 17, 2026",
+    author: "Adil Khatri",
+    ogImage: "/blog/og/how-to-get-more-google-reviews.png",
+    ogImageAlt:
+      "How to get more Google reviews without breaking Google's rules — Uptisement",
+  },
+  {
     slug: "salon-website-vs-booking-app",
     title: "Salon Website vs Booking App in Canada: Where Clients Leak",
     headline:
@@ -41,7 +58,7 @@ export const POSTS: BlogPost[] = [
     excerpt:
       "Keep your Google Business Profile. Whether you also need a website depends on where Maps enquiries leak before they become booked jobs, and you can measure that for free.",
     datePublished: "2026-12-10",
-    dateModified: "2026-12-13",
+    dateModified: "2026-12-17",
     dateDisplay: "December 10, 2026",
     author: "Adil Khatri",
     ogImage: "/blog/og/google-business-profile-vs-website.png",
