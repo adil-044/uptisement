@@ -15,6 +15,23 @@ export type BlogPost = {
 
 export const POSTS: BlogPost[] = [
   {
+    slug: "salon-no-show-policy-template",
+    title: "Salon No-Show Policy Template for Ontario Salons",
+    headline:
+      "Salon no-show policy template for Ontario salons (and how to enforce it without losing chargebacks)",
+    description:
+      "Copy-paste salon no-show policy templates for Ontario salons, plus Ontario online-booking rules, Square card-on-file traps, and a 4-week no-show tracker.",
+    excerpt:
+      "Copy-paste cancellation and no-show policy templates for Ontario salons, plus Ontario online-booking disclosures, Square card-on-file chargeback traps, and a 4-week tracker.",
+    datePublished: "2026-12-24",
+    dateModified: "2026-12-24",
+    dateDisplay: "December 24, 2026",
+    author: "Adil Khatri",
+    ogImage: "/blog/og/salon-no-show-policy-template.png",
+    ogImageAlt:
+      "Salon no-show policy template for Ontario salons — Uptisement",
+  },
+  {
     slug: "how-to-get-more-google-reviews",
     title: "How to Get More Google Reviews Without Breaking the Rules",
     headline:
