@@ -15,6 +15,23 @@ export type BlogPost = {
 
 export const POSTS: BlogPost[] = [
   {
+    slug: "wix-vs-squarespace-vs-hiring-canada",
+    title: "Wix vs Squarespace vs Hiring Someone in Canada (2026 Guide)",
+    headline:
+      "Wix vs Squarespace vs Hiring Someone: What Actually Works for Canadian Service Businesses",
+    description:
+      "Compare Wix, Squarespace, and hiring someone in Canada by real cost, booking add-ons, site ownership, and how fast your site turns enquiries into bookings.",
+    excerpt:
+      "Compare Wix, Squarespace, and hiring someone in Canada by real 2026 cost, booking add-ons, site ownership, and how fast your site turns enquiries into bookings.",
+    datePublished: "2026-12-26",
+    dateModified: "2026-12-26",
+    dateDisplay: "December 26, 2026",
+    author: "Adil Khatri",
+    ogImage: "/blog/og/wix-vs-squarespace-vs-hiring-canada.png",
+    ogImageAlt:
+      "Wix vs Squarespace vs Hiring Someone in Canada — Uptisement",
+  },
+  {
     slug: "how-to-get-more-google-reviews",
     title: "How to Get More Google Reviews Without Breaking the Rules",
     headline:
